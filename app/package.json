@@ -1,0 +1,23 @@
+{
+  "name": "connected-care-demo",
+  "version": "1.0.0",
+  "description": "Simple Healthcare IT demo API for Docker and Kubernetes practice.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongodb": "^6.8.0"
+  },
+  "keywords": [
+    "healthcare-it",
+    "docker",
+    "kubernetes",
+    "mongodb",
+    "express"
+  ],
+  "author": "Abdo",
+  "license": "MIT"
+}

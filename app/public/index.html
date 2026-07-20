@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connected Care Operations Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Healthcare IT Demo</p>
+      <h1>Connected Care Operations Dashboard</h1>
+    </div>
+    <div class="environment-pill">Docker + Kubernetes Ready</div>
+  </header>
+
+  <main class="dashboard">
+    <section class="status-grid" aria-label="System status">
+      <article class="metric-card">
+        <span class="label">Service Status</span>
+        <strong id="serviceStatus">Loading</strong>
+        <small id="serviceName">Checking API</small>
+      </article>
+      <article class="metric-card">
+        <span class="label">Database</span>
+        <strong id="databaseStatus">Loading</strong>
+        <small>MongoDB or mock fallback</small>
+      </article>
+      <article class="metric-card">
+        <span class="label">Patients</span>
+        <strong id="patientCount">0</strong>
+        <small id="patientSource">Waiting for data</small>
+      </article>
+      <article class="metric-card">
+        <span class="label">Appointments</span>
+        <strong id="appointmentCount">0</strong>
+        <small id="lastUpdated">Not updated yet</small>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Care Coordination</p>
+            <h2>Patients</h2>
+          </div>
+          <span class="chip">Fictional demo data</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Department</th>
+              </tr>
+            </thead>
+            <tbody id="patientsTable">
+              <tr><td colspan="4">Loading patients</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Scheduling</p>
+            <h2>Appointments</h2>
+          </div>
+          <span class="chip">API driven</span>
+        </div>
+        <div id="appointmentsList" class="appointments-list">
+          <p class="empty-state">Loading appointments</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel deployment-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Technical Operations</p>
+          <h2>Deployment Building Blocks</h2>
+        </div>
+        <button id="refreshButton" type="button">Refresh</button>
+      </div>
+      <div class="deployment-grid">
+        <div><strong>Node.js / Express</strong><span>REST API and static dashboard</span></div>
+        <div><strong>MongoDB</strong><span>Demo persistence with fallback data</span></div>
+        <div><strong>Docker Compose</strong><span>Local app and database runtime</span></div>
+        <div><strong>Kubernetes</strong><span>Deployment and Service manifests</span></div>
+      </div>
+    </section>
+
+    <section class="notice">
+      This project uses only fictional example data. It is intended to demonstrate technical understanding of healthcare web applications, containerization, monitoring basics, and deployment documentation.
+    </section>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

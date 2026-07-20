@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    container_name: connected-care-demo-app
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DATABASE_URL: mongodb://mongo:27017
+      DATABASE_NAME: connected_care_demo
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:7
+    container_name: connected-care-demo-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
