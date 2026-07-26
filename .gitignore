@@ -5,3 +5,4 @@ npm-debug.log
 *.log
 docker-compose(1).yml
 Docker volumes
+/certs/

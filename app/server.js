@@ -1,5 +1,9 @@
 ﻿const express = require('express');
 const path = require('path');
+
+const fs = require('fs');
+const https = require('https');
+
 const { MongoClient } = require('mongodb');
 
 const app = express();
@@ -7,6 +11,15 @@ const PORT = process.env.PORT || 3000;
 const DATABASE_URL = process.env.DATABASE_URL || '';
 const DATABASE_NAME = process.env.DATABASE_NAME || 'connected_care_demo';
 
+const TLS_KEY_PATH =
+  process.env.TLS_KEY_PATH ||
+  path.join(__dirname, '..', 'certs', 'server', 'localhost.key.pem');
+
+const TLS_CERT_PATH =
+  process.env.TLS_CERT_PATH ||
+  path.join(__dirname, '..', 'certs', 'server', 'localhost.cert.pem');
+
+  
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -94,8 +107,16 @@ app.get('/appointments', async (req, res) => {
   }
 });
 
-app.listen(PORT, async () => {
-  console.log(`Connected Care Demo API is running on port ${PORT}`);
+const tlsOptions = {
+  key: fs.readFileSync(TLS_KEY_PATH),
+  cert: fs.readFileSync(TLS_CERT_PATH),
+  minVersion: 'TLSv1.2'
+};
+
+const httpsServer = https.createServer(tlsOptions, app);
+
+httpsServer.listen(PORT, async () => {
+  console.log(`Connected Care Demo API is running at https://localhost:${PORT}`);
   await connectToDatabase();
 });
 
