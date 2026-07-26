@@ -8,6 +8,11 @@ services:
       PORT: 3000
       DATABASE_URL: mongodb://mongo:27017
       DATABASE_NAME: connected_care_demo
+      TLS_KEY_PATH: /run/tls/localhost.key.pem
+      TLS_CERT_PATH: /run/tls/localhost.cert.pem
+    volumes:
+      - ./certs/server:/run/tls:ro
+
     depends_on:
       - mongo
 
