@@ -1,20 +1,10 @@
 ﻿const express = require('express');
 const path = require('path');
 
-const fs = require('fs');
-const https = require('https');
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const TLS_KEY_PATH =
-  process.env.TLS_KEY_PATH ||
-  path.join(__dirname, '..', 'certs', 'server', 'localhost.key.pem');
-
-const TLS_CERT_PATH =
-  process.env.TLS_CERT_PATH ||
-  path.join(__dirname, '..', 'certs', 'server', 'localhost.cert.pem');
-
+app.disable('x-powered-by');
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -60,18 +50,14 @@ app.get('/appointments', (req, res) => {
   });
 });
 
-const tlsOptions = {
-  key: fs.readFileSync(TLS_KEY_PATH),
-  cert: fs.readFileSync(TLS_CERT_PATH),
-  minVersion: 'TLSv1.2'
-};
-
-const httpsServer = https.createServer(tlsOptions, app);
-
-httpsServer.listen(PORT, () => {
-  console.log(`Connected Care Demo API is running at https://localhost:${PORT}`);
+const server = app.listen(PORT, () => {
+  console.log(`Connected Care Demo API is running on internal HTTP port ${PORT}`);
 });
 
-process.on('SIGINT', () => {
-  httpsServer.close(() => process.exit(0));
-});
+function shutdown(signal) {
+  console.log(`${signal} received. Closing the HTTP server.`);
+  server.close(() => process.exit(0));
+}
+
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));

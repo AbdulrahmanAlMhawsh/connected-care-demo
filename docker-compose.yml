@@ -1,12 +1,19 @@
 services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: connected-care-demo-caddy
+    ports:
+      - "3000:443"
+    volumes:
+      - ./Caddyfile.local:/etc/caddy/Caddyfile:ro
+      - ./certs/server:/run/tls:ro
+    depends_on:
+      - app
+
   app:
     build: .
     container_name: connected-care-demo-app
-    ports:
-      - "3000:3000"
+    expose:
+      - "3000"
     environment:
       PORT: 3000
-      TLS_KEY_PATH: /run/tls/localhost.key.pem
-      TLS_CERT_PATH: /run/tls/localhost.cert.pem
-    volumes:
-      - ./certs/server:/run/tls:ro

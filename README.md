@@ -10,6 +10,7 @@ The goal of this project is to demonstrate practical fundamentals in web applica
 
 - Node.js
 - Express.js
+- Caddy
 - Docker
 - Docker Compose
 - Kubernetes
@@ -18,13 +19,14 @@ The goal of this project is to demonstrate practical fundamentals in web applica
 
 ## Features
 
-- Graphical Operations Dashboard available at `http://localhost:3000/`
+- Graphical Operations Dashboard available at `https://localhost:3000/`
 - System health check endpoint: `/health`
 - Example patient data endpoint: `/patients`
 - Example appointment data endpoint: `/appointments`
 - API overview endpoint: `/api`
 - Fictional in-memory demonstration data with no external database dependency
 - Docker-based local runtime with Docker Compose
+- HTTPS termination through Caddy using locally generated OpenSSL certificates
 - Kubernetes Deployment and Service configuration
 - Basic troubleshooting commands for Docker and Kubernetes
 
@@ -45,6 +47,8 @@ This makes the project easier to explain in an interview because it connects the
 
 ```text
 connected-care-demo/
+|-- Caddyfile
+|-- Caddyfile.local
 |-- app/
 |   |-- public/
 |   |   |-- index.html
@@ -60,6 +64,7 @@ connected-care-demo/
 |-- .gitignore
 |-- Dockerfile
 |-- docker-compose.yml
+|-- docker-compose.production.yml
 `-- README.md
 ```
 
@@ -76,16 +81,16 @@ docker compose up --build
 Then open the dashboard in a browser:
 
 ```text
-http://localhost:3000/
+https://localhost:3000/
 ```
 
 You can also test the API endpoints directly:
 
 ```bash
-curl http://localhost:3000/health
-curl http://localhost:3000/patients
-curl http://localhost:3000/appointments
-curl http://localhost:3000/api
+curl --cacert certs/ca/ca.cert.pem https://localhost:3000/health
+curl --cacert certs/ca/ca.cert.pem https://localhost:3000/patients
+curl --cacert certs/ca/ca.cert.pem https://localhost:3000/appointments
+curl --cacert certs/ca/ca.cert.pem https://localhost:3000/api
 ```
 
 ## Local Run without Docker
@@ -98,7 +103,7 @@ npm install
 npm start
 ```
 
-Then open:
+This starts the internal HTTP application without the Caddy TLS proxy. Then open:
 
 ```text
 http://localhost:3000/
