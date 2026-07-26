@@ -2,7 +2,7 @@
 
 A small healthcare IT demo project that shows how a simple web application can be containerized and prepared for local Docker and Kubernetes deployment.
 ![Connected Care Operations Dashboard](assets/screenshots/dashboard.png)
-The goal of this project is to demonstrate practical fundamentals in web applications, databases, REST APIs, Docker, Kubernetes manifests, monitoring basics, and technical documentation.
+The goal of this project is to demonstrate practical fundamentals in web applications, REST APIs, Docker, Kubernetes manifests, monitoring basics, and technical documentation.
 
 > Note: This project uses fictional demo data only. No real patient data is processed.
 
@@ -10,7 +10,6 @@ The goal of this project is to demonstrate practical fundamentals in web applica
 
 - Node.js
 - Express.js
-- MongoDB
 - Docker
 - Docker Compose
 - Kubernetes
@@ -24,8 +23,7 @@ The goal of this project is to demonstrate practical fundamentals in web applica
 - Example patient data endpoint: `/patients`
 - Example appointment data endpoint: `/appointments`
 - API overview endpoint: `/api`
-- MongoDB connection with automatic demo data seeding
-- Mock-data fallback when no database connection is configured
+- Fictional in-memory demonstration data with no external database dependency
 - Docker-based local runtime with Docker Compose
 - Kubernetes Deployment and Service configuration
 - Basic troubleshooting commands for Docker and Kubernetes
@@ -35,10 +33,10 @@ The goal of this project is to demonstrate practical fundamentals in web applica
 The dashboard presents the application in a more user-friendly and operations-focused way. It includes:
 
 - Service status from the `/health` endpoint
-- Database connection status
+- Demo data source status
 - Patient overview table
 - Appointment overview list
-- Deployment building blocks: Express, MongoDB, Docker Compose, and Kubernetes
+- Deployment building blocks: Express, OpenSSL/TLS, Docker Compose, and Kubernetes
 - A clear note that only fictional demo data is used
 
 This makes the project easier to explain in an interview because it connects the technical API with a simple healthcare operations view.
@@ -106,7 +104,7 @@ Then open:
 http://localhost:3000/
 ```
 
-Without `DATABASE_URL`, the application uses fictional mock data.
+The application uses fictional in-memory demonstration data and does not process or persist real patient information.
 
 ## Kubernetes Deployment
 

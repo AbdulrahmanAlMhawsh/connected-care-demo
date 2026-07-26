@@ -21,27 +21,3 @@ spec:
           env:
             - name: PORT
               value: "3000"
-            - name: DATABASE_URL
-              value: "mongodb://connected-care-demo-mongo:27017"
-            - name: DATABASE_NAME
-              value: "connected_care_demo"
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: connected-care-demo-mongo
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: connected-care-demo-mongo
-  template:
-    metadata:
-      labels:
-        app: connected-care-demo-mongo
-    spec:
-      containers:
-        - name: mongo
-          image: mongo:7
-          ports:
-            - containerPort: 27017

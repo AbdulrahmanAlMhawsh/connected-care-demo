@@ -1,6 +1,6 @@
 ﻿const serviceStatus = document.querySelector('#serviceStatus');
 const serviceName = document.querySelector('#serviceName');
-const databaseStatus = document.querySelector('#databaseStatus');
+const dataSourceStatus = document.querySelector('#dataSourceStatus');
 const patientCount = document.querySelector('#patientCount');
 const appointmentCount = document.querySelector('#appointmentCount');
 const patientSource = document.querySelector('#patientSource');
@@ -45,7 +45,7 @@ async function loadDashboard() {
 
     serviceStatus.innerHTML = statusBadge(health.status);
     serviceName.textContent = health.service;
-    databaseStatus.innerHTML = statusBadge(health.database);
+    dataSourceStatus.innerHTML = statusBadge(health.dataSource);
 
     const patientData = patients.data || [];
     const appointmentData = appointments.data || [];
@@ -76,7 +76,7 @@ async function loadDashboard() {
   } catch (error) {
     serviceStatus.innerHTML = statusBadge('error');
     serviceName.textContent = error.message;
-    databaseStatus.innerHTML = statusBadge('unknown');
+    dataSourceStatus.innerHTML = statusBadge('unknown');
     patientsTable.innerHTML = '<tr><td colspan="4">Could not load patient data</td></tr>';
     appointmentsList.innerHTML = '<p class="empty-state">Could not load appointment data</p>';
   } finally {

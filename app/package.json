@@ -8,14 +8,15 @@
     "dev": "node server.js"
   },
   "dependencies": {
-    "express": "^4.19.2",
-    "mongodb": "^6.8.0"
+    "express": "^4.19.2"
   },
   "keywords": [
     "healthcare-it",
     "docker",
     "kubernetes",
-    "mongodb",
+    "https",
+    "tls",
+    "openssl",
     "express"
   ],
   "author": "Abdo",

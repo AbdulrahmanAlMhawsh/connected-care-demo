@@ -10,16 +10,3 @@ spec:
       port: 3000
       targetPort: 3000
   type: NodePort
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: connected-care-demo-mongo
-spec:
-  selector:
-    app: connected-care-demo-mongo
-  ports:
-    - protocol: TCP
-      port: 27017
-      targetPort: 27017
-  type: ClusterIP
