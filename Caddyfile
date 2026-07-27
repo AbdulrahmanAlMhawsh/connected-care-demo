@@ -1,3 +1,4 @@
-{$DOMAIN} {
+https://localhost {
+	tls /run/tls/localhost.cert.pem /run/tls/localhost.key.pem
 	reverse_proxy app:3000
 }

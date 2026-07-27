@@ -3,6 +3,4 @@ node_modules/
 .DS_Store
 npm-debug.log
 *.log
-docker-compose(1).yml
-Docker volumes
 /certs/

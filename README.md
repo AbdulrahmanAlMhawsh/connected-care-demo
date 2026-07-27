@@ -41,14 +41,11 @@ The dashboard presents the application in a more user-friendly and operations-fo
 - Deployment building blocks: Express, OpenSSL/TLS, Docker Compose, and Kubernetes
 - A clear note that only fictional demo data is used
 
-This makes the project easier to explain in an interview because it connects the technical API with a simple healthcare operations view.
-
 ## Project Structure
 
 ```text
 connected-care-demo/
 |-- Caddyfile
-|-- Caddyfile.local
 |-- app/
 |   |-- public/
 |   |   |-- index.html
@@ -60,17 +57,48 @@ connected-care-demo/
 |-- k8s/
 |   |-- deployment.yaml
 |   `-- service.yaml
+|-- scripts/
+|   `-- generate-local-certs.sh
+|-- tls/
+|   |-- ca.cnf
+|   `-- localhost.cnf
 |-- .dockerignore
 |-- .gitignore
 |-- Dockerfile
 |-- docker-compose.yml
-|-- docker-compose.production.yml
 `-- README.md
 ```
 
+## OpenSSL and Local HTTPS
+
+OpenSSL is used to create and inspect the keys and certificates used by this project. TLS is the protocol that encrypts HTTPS traffic. The local CA and the server certificate form a small PKI trust chain: the local CA signs the certificate presented by Caddy for `localhost`.
+
+The certificate generation script demonstrates these steps:
+
+1. Generate a private key for a local CA.
+2. Create a self-signed CA certificate.
+3. Generate a private key and CSR for `localhost`.
+4. Sign the server certificate with the local CA.
+5. Verify the certificate chain and the `localhost` hostname.
+
+The OpenSSL-related files are intentionally separated:
+
+- `tls/ca.cnf` defines the local CA certificate settings, including `CA:TRUE`.
+- `tls/localhost.cnf` defines the server certificate settings, including the `localhost` SAN values, `serverAuth`, and `CA:FALSE`.
+- `scripts/generate-local-certs.sh` generates the CA and server keys, creates the CSR and certificates, and verifies the result.
+- `certs/` stores the generated private keys and certificates and is excluded from Git.
+
 ## Local Run with Docker Compose
 
-Prerequisite: Docker Desktop must be installed and running.
+Prerequisites: Docker Desktop, OpenSSL, and Bash.
+
+After cloning the repository, generate your own local certificates:
+
+```bash
+bash scripts/generate-local-certs.sh
+```
+
+The script keeps the learning workflow simple by creating an unencrypted local CA key. All generated files remain under the Git-ignored `certs/` directory. This approach is for local training only; production CA private keys must receive stronger protection.
 
 From the project root, run:
 
@@ -84,13 +112,21 @@ Then open the dashboard in a browser:
 https://localhost:3000/
 ```
 
-You can also test the API endpoints directly:
+The browser may show a warning because the local CA is not installed in the operating system trust store. This is expected for a local training CA.
+
+Verify the certificate independently with OpenSSL:
 
 ```bash
-curl --cacert certs/ca/ca.cert.pem https://localhost:3000/health
-curl --cacert certs/ca/ca.cert.pem https://localhost:3000/patients
-curl --cacert certs/ca/ca.cert.pem https://localhost:3000/appointments
-curl --cacert certs/ca/ca.cert.pem https://localhost:3000/api
+openssl verify \
+  -CAfile certs/ca/ca.cert.pem \
+  -verify_hostname localhost \
+  certs/server/localhost.cert.pem
+```
+
+Expected result:
+
+```text
+certs/server/localhost.cert.pem: OK
 ```
 
 ## Local Run without Docker
@@ -109,9 +145,9 @@ This starts the internal HTTP application without the Caddy TLS proxy. Then open
 http://localhost:3000/
 ```
 
-The application uses fictional in-memory demonstration data and does not process or persist real patient information.
-
 ## Kubernetes Deployment
+
+> The current Kubernetes manifests provide a basic HTTP deployment. Local HTTPS is demonstrated with OpenSSL, Caddy, and Docker Compose. Adding TLS to Kubernetes with an Ingress and a Kubernetes TLS Secret is a planned future improvement.
 
 Prerequisite: A local Kubernetes environment must be available, for example Docker Desktop Kubernetes.
 
