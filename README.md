@@ -27,7 +27,7 @@ The goal of this project is to demonstrate practical fundamentals in web applica
 - Fictional in-memory demonstration data with no external database dependency
 - Docker-based local runtime with Docker Compose
 - HTTPS termination through Caddy using locally generated OpenSSL certificates
-- Kubernetes Deployment and Service configuration
+- Kubernetes HTTPS through Traefik Ingress and a TLS Secret
 - Basic troubleshooting commands for Docker and Kubernetes
 
 ## Dashboard Overview
@@ -55,6 +55,7 @@ connected-care-demo/
 |   |-- package-lock.json
 |   `-- server.js
 |-- k8s/
+|   |-- ingress.yaml
 |   |-- deployment.yaml
 |   `-- service.yaml
 |-- scripts/
@@ -145,41 +146,59 @@ This starts the internal HTTP application without the Caddy TLS proxy. Then open
 http://localhost:3000/
 ```
 
-## Kubernetes Deployment
+## Kubernetes HTTPS with Traefik Ingress
 
-> The current Kubernetes manifests provide a basic HTTP deployment. Local HTTPS is demonstrated with OpenSSL, Caddy, and Docker Compose. Adding TLS to Kubernetes with an Ingress and a Kubernetes TLS Secret is a planned future improvement.
+Prerequisites: Docker Desktop Kubernetes, Helm, OpenSSL, and locally generated certificates.
 
-Prerequisite: A local Kubernetes environment must be available, for example Docker Desktop Kubernetes.
+Install the Traefik Ingress Controller:
 
-Build the local image:
+```bash
+helm repo add traefik https://traefik.github.io/charts
+helm repo update
+helm upgrade --install traefik traefik/traefik \
+  --namespace traefik \
+  --create-namespace \
+  --wait
+```
+
+Build the application image:
 
 ```bash
 docker build -t connected-care-demo:latest .
 ```
 
-Apply the Kubernetes resources:
+Deploy the application and its internal ClusterIP Service:
 
 ```bash
 kubectl apply -f k8s/deployment.yaml
 kubectl apply -f k8s/service.yaml
 ```
 
-Start port forwarding:
+Create a Kubernetes TLS Secret from the locally generated server certificate and private key:
 
 ```bash
-kubectl port-forward service/connected-care-demo-app 3000:3000
+kubectl create secret tls connected-care-demo-tls \
+  --cert=certs/server/localhost.cert.pem \
+  --key=certs/server/localhost.key.pem
 ```
 
-Then test the application:
+The Secret is created directly in Kubernetes and is not stored in Git.
+
+Apply the Ingress:
 
 ```bash
-curl http://localhost:3000/health
+kubectl apply -f k8s/ingress.yaml
+kubectl get ingress connected-care-demo
 ```
 
-Or open the dashboard:
+The external connection terminates TLS at Traefik. Traefik then forwards the request through the internal ClusterIP Service to the Node.js application over HTTP.
+
+Open the dashboard at:
 
 ```text
-http://localhost:3000/
+https://localhost/
+or
+https://localhost:443/
 ```
 
 ## Troubleshooting

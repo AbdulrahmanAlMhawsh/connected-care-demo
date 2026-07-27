@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: connected-care-demo
+spec:
+  ingressClassName: traefik
+
+  tls:
+    - hosts:
+        - localhost
+      secretName: connected-care-demo-tls
+
+  rules:
+    - host: localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: connected-care-demo-app
+                port:
+                  number: 3000
